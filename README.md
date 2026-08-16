@@ -18,13 +18,13 @@ below.
 
 ## Configuration
 
-| Field                           | Required | Notes                                                                            |
-| ------------------------------- | -------- | -------------------------------------------------------------------------------- |
-| **Your Store ID (Required)**    | Yes      | 16 hexadecimal characters. Copy it from the BirunX dashboard, Integrations → GTM. |
+| Field                           | Required | Notes                                                                                  |
+| ------------------------------- | -------- | -------------------------------------------------------------------------------------- |
+| **Your Store ID (Required)**    | Yes      | 16 hexadecimal characters. Copy it from the BirunX dashboard, Integrations → GTM.      |
 | **Consent Mode**                | No       | How consent is evaluated before identifiers are sent. Defaults to Google Consent Mode. |
-| **Statistics Consent Variable** | No       | Used only when Consent Mode is `Custom`.                                         |
-| **Marketing Consent Variable**  | No       | Used only when Consent Mode is `Custom`.                                         |
-| **Debug Mode**                  | No       | Logs to the browser console.                                                     |
+| **Statistics Consent Variable** | No       | Used only when Consent Mode is `Custom`.                                               |
+| **Marketing Consent Variable**  | No       | Used only when Consent Mode is `Custom`.                                               |
+| **Debug Mode**                  | No       | Logs to the browser console.                                                           |
 
 The destination is fixed at `https://api.birunx.com`. There is no field to change
 it: the tag hands the address to an injected script, and no GTM permission
