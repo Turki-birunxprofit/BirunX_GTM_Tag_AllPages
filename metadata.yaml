@@ -1,0 +1,7 @@
+homepage: "https://www.birunx.com"
+documentation: "https://www.birunx.com/en/help/google-tag-manager"
+
+versions:
+  # Latest version
+  - sha: 6cc84cbe9a2171cd763be08a55cccddd4c9956dc
+    changeNotes: Initial release. Captures gclid, gbraid and wbraid from the URL with a cookie fallback, plus the GA4 client id and the visit source.
