@@ -3,5 +3,7 @@ documentation: 'https://www.birunx.com/en/help/google-tag-manager'
 
 versions:
   # Latest version
+  - sha: 2ff318c60dc74622be64954cb92110dadbeab205
+    changeNotes: Custom consent mode now sends identifiers only on an explicit grant (granted or true); an empty or unrecognised value withholds them. Icon resized to 96x96 to match the gallery style guide.
   - sha: 6cc84cbe9a2171cd763be08a55cccddd4c9956dc
     changeNotes: Initial release. Captures gclid, gbraid and wbraid from the URL with a cookie fallback, plus the GA4 client id and the visit source.
