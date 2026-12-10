@@ -18,13 +18,13 @@ below.
 
 ## Configuration
 
-| Field                           | Required | Notes                                                                                  |
-| ------------------------------- | -------- | -------------------------------------------------------------------------------------- |
-| **Your Store ID (Required)**    | Yes      | 16 hexadecimal characters. Copy it from the BirunX dashboard, Integrations → GTM.      |
-| **Consent Mode**                | No       | How consent is evaluated before identifiers are sent. Defaults to Google Consent Mode. |
-| **Statistics Consent Variable** | No       | Used only when Consent Mode is `Custom`.                                               |
-| **Marketing Consent Variable**  | No       | Used only when Consent Mode is `Custom`.                                               |
-| **Debug Mode**                  | No       | Logs to the browser console.                                                           |
+| Field                           | Required | Notes                                                                                                             |
+| ------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------- |
+| **Your Store ID (Required)**    | Yes      | 16 hexadecimal characters. Copy it from the BirunX dashboard, Integrations → GTM.                                 |
+| **Consent Mode**                | No       | How consent is evaluated before identifiers are sent. Defaults to Google Consent Mode.                            |
+| **Statistics Consent Variable** | No       | Used only when Consent Mode is `Custom`. Only `granted` (or `true`) sends.                                        |
+| **Marketing Consent Variable**  | No       | Used only when Consent Mode is `Custom`. Only `granted` (or `true`) sends.                                        |
+| **Debug Mode**                  | No       | Prints the tag's decisions to the console while GTM Preview is open. Nothing is printed on a published container. |
 
 The destination is fixed at `https://api.birunx.com`. There is no field to change
 it: the tag hands the address to an injected script, and no GTM permission
@@ -52,7 +52,12 @@ identifiers:
   use for any traffic subject to the EEA consent requirements.
 - `Basic Consent` / `Strict Consent` — check a narrower or wider set of signals.
 - `Custom` — maps two GTM variables you supply, for banners that report consent
-  through GTM variables rather than through Google Consent Mode.
+  through GTM variables rather than through Google Consent Mode. A variable must
+  read `granted` (or `true`) for identifiers to be sent: `denied`, any value the
+  tag does not recognise, and a variable that is empty or has not loaded yet all
+  withhold them. Choosing this mode is a statement that a banner reports through
+  these variables, so a value the tag cannot read means _not known yet_ — and an
+  unknown answer is not consent.
 
 There is no option to send without evaluating consent, and that is deliberate:
 overriding a visitor's explicit refusal is against Google's EU User Consent
