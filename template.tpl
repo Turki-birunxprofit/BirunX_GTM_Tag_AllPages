@@ -41,7 +41,7 @@ ___TEMPLATE_PARAMETERS___
   {
     "type": "TEXT",
     "name": "siteId",
-    "displayName": "Your Store ID (Required)",
+    "displayName": "Your store ID (required)",
     "help": "From BirunX dashboard → Integrations → Tracking (GTM). Sixteen characters, digits and A–F only.",
     "simpleValueType": true,
     "notSetText": "e.g. 26409E3FFC19EAA4",
@@ -62,25 +62,25 @@ ___TEMPLATE_PARAMETERS___
   {
     "type": "SELECT",
     "name": "consentType",
-    "displayName": "Consent Mode",
+    "displayName": "Consent mode",
     "help": "How the tag responds to the visitor\u0027s consent choice. Leave it on the recommended setting: if your store has no consent banner there is no signal to read, so the tag simply sends — nothing is lost. Choose Custom only if your banner reports consent through GTM variables instead of Google Consent Mode.",
     "macrosInSelect": false,
     "selectItems": [
       {
         "value": "respect",
-        "displayValue": "Google Consent Mode (Recommended)"
+        "displayValue": "Google Consent Mode (recommended)"
       },
       {
         "value": "basic",
-        "displayValue": "Basic Consent — ad_storage Only"
+        "displayValue": "Basic consent — ad_storage only"
       },
       {
         "value": "strict",
-        "displayValue": "Strict Consent — ad_storage + analytics_storage"
+        "displayValue": "Strict consent — ad_storage + analytics_storage"
       },
       {
         "value": "custom",
-        "displayValue": "Custom — Map Consent Variables"
+        "displayValue": "Custom — map consent variables"
       }
     ],
     "simpleValueType": true,
@@ -89,7 +89,7 @@ ___TEMPLATE_PARAMETERS___
   {
     "type": "TEXT",
     "name": "statisticsConsent",
-    "displayName": "Statistics Consent Variable",
+    "displayName": "Statistics consent variable",
     "help": "GTM variable or value. Only granted (or true) sends; denied, an unrecognised value, and an empty variable all withhold it — the beacon still fires, without analytics cookies (Cookieless Ping).",
     "simpleValueType": true,
     "notSetText": "{{DLV - consent.statistics}}",
@@ -104,7 +104,7 @@ ___TEMPLATE_PARAMETERS___
   {
     "type": "TEXT",
     "name": "marketingConsent",
-    "displayName": "Marketing Consent Variable",
+    "displayName": "Marketing consent variable",
     "help": "GTM variable or value. Only granted (or true) sends; denied, an unrecognised value, and an empty variable all withhold it — the beacon still fires, without click IDs or hashed identifiers.",
     "simpleValueType": true,
     "notSetText": "{{DLV - consent.marketing}}",
@@ -119,7 +119,7 @@ ___TEMPLATE_PARAMETERS___
   {
     "type": "CHECKBOX",
     "name": "debugMode",
-    "checkboxText": "Debug Mode",
+    "checkboxText": "Debug mode",
     "help": "Prints the tag's decisions to the browser console while GTM Preview is open. It prints nothing on a published container: this template's logging permission is deliberately scoped to Preview only.",
     "simpleValueType": true,
     "defaultValue": false
